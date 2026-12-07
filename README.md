@@ -56,7 +56,7 @@ uv sync
 To upgrade all dependencies to their latest versions:
 
 ```shell
-uv lock --upgrade
+uv sync --upgrade
 ```
 
 ### Packaging
