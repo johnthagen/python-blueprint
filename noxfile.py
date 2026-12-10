@@ -3,13 +3,13 @@ from nox_uv import session
 
 options.error_on_external_run = True
 options.default_venv_backend = "uv"
+options.reuse_venv = "yes"
 options.sessions = ["lint", "type_check", "test", "docs"]
 
 
 @session(
     python=["3.11", "3.12", "3.13", "3.14", "3.14t", "3.15", "3.15t"],
     uv_groups=["test"],
-    reuse_venv=True,
 )
 def test(s: Session) -> None:
     s.run(
@@ -23,7 +23,7 @@ def test(s: Session) -> None:
     )
 
 
-@session(uv_only_groups=["lint"], reuse_venv=True)
+@session(uv_only_groups=["lint"])
 @parametrize(
     "command",
     [
@@ -51,7 +51,7 @@ def fmt(s: Session, command: list[str]) -> None:
     s.run(*command)
 
 
-@session(uv_only_groups=["lint"], reuse_venv=True)
+@session(uv_only_groups=["lint"])
 @parametrize(
     "command",
     [
@@ -64,12 +64,12 @@ def lint(s: Session, command: list[str]) -> None:
     s.run(*command)
 
 
-@session(uv_only_groups=["lint"], reuse_venv=True)
+@session(uv_only_groups=["lint"])
 def lint_fix(s: Session) -> None:
     s.run("ruff", "check", ".", "--extend-fixable", "F401", "--fix")
 
 
-@session(uv_groups=["type_check", "test", "nox"], reuse_venv=True)
+@session(uv_groups=["type_check", "test", "nox"])
 def type_check(s: Session) -> None:
     s.run("mypy", "src", "tests", "noxfile.py")
 
@@ -83,32 +83,32 @@ doc_env = {
 }
 
 
-@session(uv_only_groups=["docs"], reuse_venv=True)
+@session(uv_only_groups=["docs"])
 def docs(s: Session) -> None:
     s.run("mkdocs", "build", env=doc_env)
 
 
-@session(uv_only_groups=["docs"], reuse_venv=True)
+@session(uv_only_groups=["docs"])
 def docs_check_urls(s: Session) -> None:
     s.run("mkdocs", "build", env=doc_env | {"HTMLPROOFER_VALIDATE_EXTERNAL_URLS": str(True)})
 
 
-@session(uv_only_groups=["docs"], reuse_venv=True)
+@session(uv_only_groups=["docs"])
 def docs_offline(s: Session) -> None:
     s.run("mkdocs", "build", env=doc_env | {"MKDOCS_MATERIAL_OFFLINE": str(True)})
 
 
-@session(uv_only_groups=["docs"], reuse_venv=True)
+@session(uv_only_groups=["docs"])
 def docs_serve(s: Session) -> None:
     s.run("mkdocs", "serve", env=doc_env)
 
 
-@session(uv_only_groups=["docs"], reuse_venv=True)
+@session(uv_only_groups=["docs"])
 def docs_github_pages(s: Session) -> None:
     s.run("mkdocs", "gh-deploy", "--force", env=doc_env)
 
 
-@session(uv_groups=["licenses"], reuse_venv=True, uv_no_install_project=True)
+@session(uv_groups=["licenses"], uv_no_install_project=True)
 def licenses(s: Session) -> None:
     s.run(
         "pip-licenses",
