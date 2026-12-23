@@ -1,10 +1,13 @@
 from nox import Session, options, param, parametrize
+import nox_uv
 from nox_uv import session
 
 options.error_on_external_run = True
 options.default_venv_backend = "uv"
 options.reuse_venv = "yes"
 options.sessions = ["lint", "type_check", "test", "docs"]
+
+nox_uv.options.uv_quiet = True
 
 
 @session(
