@@ -1,9 +1,14 @@
-| Name           | Version | License            |
-|----------------|---------|--------------------|
-| Pygments       | 2.21.0  | BSD-2-Clause       |
-| annotated-doc  | 0.0.5   | MIT                |
-| markdown-it-py | 4.2.0   | MIT License        |
-| mdurl          | 0.1.2   | MIT License        |
-| rich           | 15.0.0  | MIT License        |
-| shellingham    | 1.5.4   | ISC License (ISCL) |
-| typer          | 0.27.3  | MIT                |
+| Name              | Version | License            |
+|-------------------|---------|--------------------|
+| Pygments          | 2.21.1  | BSD-2-Clause       |
+| annotated-doc     | 0.0.7   | MIT                |
+| annotated-types   | 0.8.0   | MIT License        |
+| markdown-it-py    | 4.4.0   | MIT License        |
+| mdurl             | 0.1.2   | MIT License        |
+| pydantic          | 2.14.4  | MIT                |
+| pydantic_core     | 2.50.5  | MIT                |
+| rich              | 15.0.0  | MIT License        |
+| shellingham       | 1.5.4   | ISC License (ISCL) |
+| typer             | 0.29.5  | MIT                |
+| typing-inspection | 0.4.5   | MIT                |
+| typing_extensions | 4.16.0  | PSF-2.0            |
